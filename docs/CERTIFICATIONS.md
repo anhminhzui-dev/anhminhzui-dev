@@ -2,6 +2,13 @@
 
 Official verifiable certifications in agentic artificial intelligence, workflow evaluation, and automated reasoning systems.
 
+## Microsoft
+
+**Microsoft Certified: AI Transformation Leader**  
+Issued November 10, 2026 to VÕ BÁ HOÀNG MINH · Active  
+[Verify on Microsoft Learn ↗](https://learn.microsoft.com/en-us/users/vbhongminh-0905/credentials/d2a3db837688c7fe)
+
+---
 ## Hugging Face — Agents Course
 
 Issued by [Hugging Face](https://huggingface.co/) for demonstrated proficiency in agent architectures, tool calling, multi-agent orchestration, and benchmark evaluations.
