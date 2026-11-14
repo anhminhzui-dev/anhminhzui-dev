@@ -4,6 +4,8 @@ Official verifiable certifications in agentic artificial intelligence, workflow 
 
 ## Microsoft
 
+[<img src="https://learn.microsoft.com/media/learn/certification/badges/ai-transformation-leader.svg" alt="Microsoft Certified: AI Transformation Leader badge" width="150"/>](https://learn.microsoft.com/en-us/users/vbhongminh-0905/credentials/d2a3db837688c7fe)
+
 **Microsoft Certified: AI Transformation Leader**  
 Issued November 10, 2026 to VÕ BÁ HOÀNG MINH · Active  
 [Verify on Microsoft Learn ↗](https://learn.microsoft.com/en-us/users/vbhongminh-0905/credentials/d2a3db837688c7fe)
