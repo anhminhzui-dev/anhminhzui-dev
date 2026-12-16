@@ -1,0 +1,28 @@
+Copyright (c) 2026 Vo Ba Hoang Minh. All rights reserved.
+
+This portfolio site (text, images, video, demos and code) (the "Work") includes its 3D models, meshes, rigs, animation,
+textures, shaders, source code, data, text, images and video. It is the
+proprietary work of Vo Ba Hoang Minh and is protected by copyright law and
+international treaties.
+
+No license is granted. Viewing the Work at its official address does not
+grant any right to:
+
+  1. copy, download, save, mirror or re-host the Work or any part of it;
+  2. extract, decompile, reverse-engineer or convert its models, textures,
+     animation, shaders, code or data;
+  3. redistribute, sell, sublicense or publish the Work or derivatives of it;
+  4. use the Work, or any part of it, to train, fine-tune, evaluate or
+     prompt machine-learning or AI systems, or for text and data mining.
+     This is an express reservation of rights under Article 4(3) of
+     Directive (EU) 2019/790;
+  5. remove or alter this notice or any author attribution.
+
+Third-party materials keep their own licenses and are not claimed here:
+code, layouts and images listed in /licenses/ and in each demo's LICENSE file belong to their owners under those licenses.
+
+Any use beyond personal viewing at the official address requires prior
+written permission from Vo Ba Hoang Minh.
+
+Licensing and permissions: https://anhminhzui-dev.github.io/anhminhzui-dev/#contact
+Official address: https://anhminhzui-dev.github.io/anhminhzui-dev
