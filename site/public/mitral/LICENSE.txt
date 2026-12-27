@@ -1,0 +1,40 @@
+The mitral valve · Sources for the interactive illustration and stills
+
+Heart, lungs, chest and selected vessels adapted from the Human Reference Atlas, Kristen Browne and Heidi Schlehlein, NLM Visible Human Female. Surfaces were fitted, cropped and recoloured. The heart was sectioned and animated. Ribs and vertebrae were extracted from the NLM Visible Human Female CT and fitted to the scene.
+https://apps.humanatlas.io/kg-explorer/ref-organ/heart-female/v1.3
+https://doi.org/10.48539/HBM322.KKFC.394
+https://www.nlm.nih.gov/research/visible/visible_human.html
+
+Silicone valve, ultrasound and measurements adapted from Christierson et al., Lund University and collaborators.
+https://zenodo.org/records/10117609
+https://doi.org/10.1007/s13239-024-00732-3
+
+The HRA models and Lund sources retain their CC BY 4.0 terms.
+https://creativecommons.org/licenses/by/4.0/
+
+The human animation and enlarged cells are illustrative. The lab data come from a separate water experiment. See the lesson's sources for individual anatomy records and data files.
+
+Valve geometry adapted from the following project.
+
+Mitral Valve Model Generator, Second Release (2021)
+Diana C. de Oliveira, University of Birmingham
+https://doi.org/10.5281/zenodo.5761058
+
+MIT License
+
+Copyright (c) 2021 Diana C. de Oliveira
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
