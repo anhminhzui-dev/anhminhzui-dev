@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liver alignment test · Minh Vo</title>
+<link rel="stylesheet" href="lab.css">
+<main>
+<header><a href="../#liver-check">← Minh Vo</a><span>HCC_014 &nbsp; / &nbsp; 63 CT slices</span><a href="check.rs" download>Rust source ↓</a></header>
+<h1>Can you spot a shifted liver mask?</h1>
+<p class="lead">Move a copy of the AI outline by five slices. See how the software finds the error and restores the original.</p>
+<section class="stage" aria-label="Interactive alignment test">
+<div class="scan">
+<div class="tools"><span>CT section</span><div role="group" aria-label="View"><button aria-pressed="true" id="front">Front</button><button aria-pressed="false" id="side">Side</button></div></div>
+<canvas width="1056" height="712" aria-label="CT with the clinical and AI liver outlines" role="img"></canvas>
+<div class="legend"><span>Clinical reference</span><span>AI liver</span></div>
+</div>
+<div class="panel">
+<div id="read" role="status" aria-atomic="true">
+<p id="state">Loading the masks…</p>
+<div class="metric"><strong id="score">—</strong><span>Dice overlap<br>All 63 slices</span></div>
+<h2 id="title">Checking the original</h2>
+<p id="note">The comparison runs locally in your browser.</p>
+</div>
+<div class="buttons"><button id="action" disabled>Loading…</button><button id="reset" disabled>Reset</button></div>
+</div>
+</section>
+<ol id="steps"><li>Original</li><li>Introduce shift</li><li>Detect</li><li>Restore</li></ol>
+<section id="method">
+<h2>How the check works</h2>
+<p>I wrote the check to catch an alignment error before interpreting a difference in anatomy. Rust compares the clinical liver and mass labels with the AI liver prediction across 11 offsets, from five slices below to five above. It flags a move of at least two slices if the Dice score rises by more than two percentage points.</p>
+<p>The shift is a deliberate test on a copy. The last slice containing AI pixels falls outside the scan, so recovery reloads the original mask and checks every value. It preserves the real disagreement on slice 39. This test cannot establish which boundary is clinically correct.</p>
+<div class="links"><a href="alignment-source.zip" download>Rust code, test &amp; masks ↓</a><a href="demo.mp4">Watch the recording ↗</a><a href="../liver/Liver.html">Inspect slice 39 in 3D ↗</a></div>
+</section>
+<footer>CT and annotations adapted from <a href="https://doi.org/10.7937/TCIA.5FNA-0924">Moawad et al., TCIA HCC-TACE-Seg</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped sections, combined reference labels and TotalSegmentator liver prediction. <a href="../liver/#sources">Sources and methods</a></footer>
+<noscript>Enable JavaScript and WebAssembly for the test or <a href="demo.mp4">watch the recording</a>.</noscript>
+</main>
+<script src="lab.js"></script>
+</html>

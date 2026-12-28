@@ -2,3 +2,5 @@
 # Keep the approved study payloads and CSV byte-identical across checkouts.
 docs/liver/* -text
 site/public/liver/* -text
+docs/alignment/* -text
+site/public/alignment/* -text
