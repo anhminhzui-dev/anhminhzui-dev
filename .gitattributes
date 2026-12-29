@@ -4,3 +4,6 @@ docs/liver/* -text
 site/public/liver/* -text
 docs/alignment/* -text
 site/public/alignment/* -text
+
+docs/valve-review/* -text
+site/public/valve-review/* -text

@@ -128,6 +128,24 @@
 <source src="mitral/beat.mp4" type="video/mp4">
 </video></a>
 <div class="actions"><a href="mitral/">Explore the heart in 3D ↗</a><button hidden class="preview-control" aria-controls="mitral-vid">Play preview</button></div><p class="actions"><a href="mitral/LICENSE.txt">Anatomy and experiment sources</a></p></div>
+<section id="valve-review" aria-labelledby="valve-review-title">
+<div>
+<span class="eyebrow">BLENDER 5.2 &nbsp; / &nbsp; PYTHON AUTOMATION</span>
+<h4 id="valve-review-title">Finding the frame of closure</h4>
+<p>I built a Blender tool that measures the gap between the animated leaflet tips across 72 frames. It marks the widest opening, the last open frame and the first contact on the timeline.</p>
+<p>At frame 54 the horizontal gap is <strong>0.117 mm</strong>. At frame 55 the tips meet. The tool checks 880 pairs of vertices along the contact strip before accepting that pose.</p>
+<div class="actions"><a class="button primary" href="valve-review/Valve-review.blend" download="Valve review.blend">Editable .blend ↓</a><a href="valve-review/valve_review.py" download>Python code ↓</a><a href="valve-review/measured.csv" download>CSV ↓</a></div>
+<p class="evidence">Open the file, review the script and press Alt + P in Blender’s Text Editor. Choose <strong>Valve → Scan animation</strong> in the 3D View sidebar.</p>
+</div>
+<div>
+<video id="valve-recording" controls preload="none" playsinline width="1920" height="1080" poster="valve-review/poster.jpg" aria-label="Blender workflow showing how the tool measures leaflet motion and marks contact">
+<source src="valve-review/Valve-review.mp4" type="video/mp4">
+<track kind="captions" src="valve-review/captions.vtt" srclang="en" label="English">
+</video>
+<div class="actions"><a href="valve-review/Valve-review.mp4">Watch the 22-second recording ↗</a><a href="valve-review/Valve-review.zip" download>Full package · 13 MB ↓</a></div>
+<p class="evidence">This checks animation geometry. The review scene includes the enlarged cell markers and omits the fluid volume cache. <a href="valve-review/MIT.txt">Valve model credits</a></p>
+</div>
+</section>
 </article>
 
 <article class="study" id="liver-boundaries">

@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00.000 --> 00:03.000
+I built a tool to find when the two mitral leaflets meet.
+
+00:03.000 --> 00:06.000
+One scan measures the horizontal gap between the tips on all 72 frames.
+
+00:06.000 --> 00:10.000
+The caliper tracks the moving geometry. The gold line follows the timeline.
+
+00:10.000 --> 00:12.500
+Frame 16     /     The largest horizontal gap is 16.836 mm in this model.
+
+00:12.500 --> 00:15.500
+Frame 54     /     The coloured edges are still 0.117 mm apart at the tips.
+
+00:15.500 --> 00:18.500
+Frame 55     /     The tool checks all 880 vertex pairs along the contact strip.
+
+00:18.500 --> 00:22.000
+Three timeline markers and a CSV let another artist check the result.

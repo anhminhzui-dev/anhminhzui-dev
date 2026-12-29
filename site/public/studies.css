@@ -72,3 +72,12 @@
  .folio .button{min-height:44px}.folio .base{font-size:12px}
 }
 @media(max-width:360px){#mast nav{gap:10px;font-size:12px}.folio h1{font-size:10.8vw}.folio .actions{gap:10px;font-size:13px}.folio .button{padding:10px}.folio .eyebrow{letter-spacing:.06em;font-size:9px}}
+
+#valve-review{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:24px 5%;padding:28px 0 0;border-top:1px solid var(--hairline);scroll-margin-top:26px}
+#valve-review h4{font:400 clamp(27px,2.4vw,35px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:12px 0 14px}
+#valve-review video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1822;border-radius:4px}
+#valve-review .actions{gap:4px 18px}
+#valve-review .actions .primary{padding:10px 16px;border-radius:4px}
+#valve-review .actions .primary:hover{color:white;background:#853b1b}
+#valve-review .evidence{font-size:14px;line-height:1.5}
+@media(max-width:850px){#valve-review{grid-template-columns:minmax(0,1fr);gap:12px}#valve-review .actions{gap:2px 14px}}
