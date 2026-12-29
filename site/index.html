@@ -121,7 +121,7 @@
 <h3>How the mitral valve closes</h3>
 <p>I adapted Human Reference Atlas anatomy, animated the chambers and valve, and simulated flow with a moving boundary using 3D FLIP.</p>
 <p><strong>Does flow stop when the leaflets meet?</strong> I synchronized the cutaway, valve and flow markers, then checked 1,705 simulation steps in Rust. Flow through the closed valve fell to zero in the simulation.</p>
-<p class="evidence">The enlarged blood cells illustrate motion. The pressure traces in the lab view come from a separate silicone valve experiment in water.</p></div>
+<p class="evidence">The enlarged blood cells illustrate motion. The pressure traces in the lab view come from a separate silicone valve experiment in water.</p><p class="evidence" style="display:flex;flex-wrap:wrap;gap:4px 18px"><a id="her2-binding" href="her2/">HER2 binding ↗</a><a id="weight-transfer" href="walking/">Walking biomechanics ↗</a></p></div>
 <div><a class="study-preview" href="mitral/" aria-label="Explore the mitral valve in 3D">
 <video id="mitral-vid" muted loop playsinline preload="none" width="1280" height="720" poster="mitral/valve.webp" aria-label="One heartbeat showing the valve opening and closing">
 <source media="(max-width: 800px)" src="mitral/beat-small.mp4" type="video/mp4">
@@ -172,7 +172,7 @@
 <h3>Inside the laying hen</h3>
 <p>I fitted the anatomy, built the tissue shader and animated a keel fracture in WebGL. Follow the illustrated nerve pathway in Explore, then switch to Expert to inspect the evidence behind the pain estimates.</p>
 <p><strong>Checking a moving rig.</strong> Binding each nerve segment to the nearest bone pulled adjacent vertices apart. I changed how the branches follow the leg and used Rust to check the deformed meshes across 96 walking poses.</p>
-<p class="evidence">The worst pose dropped from 801 flagged nerve faces to 89 at the lower leg. Some crossings remain. This checks mesh geometry, not biological clearance.</p></div>
+<p class="evidence">The worst pose dropped from 801 flagged nerve faces to 89 at the lower leg. Some crossings remain. This checks mesh geometry, not biological clearance.</p><p class="evidence" style="display:flex;flex-wrap:wrap;gap:4px 18px"><a id="salmon-flow" href="salmon/">Salmon behaviour ↗</a><a id="pig-gait" href="review/">Pig gait · Invite only ↗</a></p></div>
 <div><div id="hen-live" class="study-preview">
 <video id="hen-vid" muted playsinline loop preload="none" width="1280" height="800" poster="assets/hen_film_poster.webp?v=3" aria-label="Keel fracture, side-by-side comparison and nerve pathways in the live hen viewer">
 <source media="(max-width: 800px)" src="assets/hen_film_m.mp4?v=3" type="video/mp4">
@@ -181,39 +181,6 @@
 <a id="hen-open" href="keel/" aria-label="Load interactive hen anatomy here"></a></div>
 <div class="actions"><a href="keel/" target="_blank" rel="noopener">Explore the hen in 3D ↗</a><button hidden class="preview-control" aria-controls="hen-vid">Play preview</button></div><p class="evidence">Independent study using the Welfare Footprint Institute’s Pain-Track data. <a href="https://doi.org/10.3389/fvets.2020.00129">Keel fracture study ↗</a></p></div>
 </article>
-<article class="study" id="her2-binding">
-<div><span class="eyebrow">04 &nbsp; / &nbsp; MOLECULAR BIOLOGY</span>
-<h3>Two binding sites on HER2</h3>
-<p>How can two antibodies fit on one receptor? Rotate the structure and isolate each fragment to see where it binds.</p>
-<p class="evidence">I built the surfaces from five protein chains in <a href="https://www.rcsb.org/structure/6OGE">PDB 6OGE</a>. The view changes while the fragments keep their measured positions.</p></div>
-<div><a class="study-preview" href="her2/" aria-label="Explore HER2 in 3D"><video id="her2-vid" muted loop playsinline preload="none" width="1280" height="720" poster="her2/poster.webp" aria-label="Two antibody fragments bound to HER2"><source src="her2/tour.mp4" type="video/mp4"></video></a>
-<div class="actions"><a href="her2/">Explore HER2 ↗</a><button hidden class="preview-control" aria-controls="her2-vid">Play preview</button></div></div>
-</article>
-<article class="study" id="weight-transfer">
-<div><span class="eyebrow">05 &nbsp; / &nbsp; BIOMECHANICS</span>
-<h3>When does the other foot take over?</h3>
-<p>Pause a recorded step when you think both feet are carrying weight. Reveal the force plate readings to check your timing.</p>
-<p class="evidence">Two steps from one walking session. The readings show vertical force under each foot.</p></div>
-<div><a class="study-preview" href="walking/" aria-label="Explore weight transfer"><video id="step-vid" muted loop playsinline preload="none" width="1280" height="720" poster="walking/step.webp" aria-label="Foot contact and force during a step"><source src="walking/Step.mp4" type="video/mp4"></video></a>
-<div class="actions"><a href="walking/">Explore the step ↗</a><button hidden class="preview-control" aria-controls="step-vid">Play preview</button></div></div>
-</article>
-<article class="study" id="salmon-flow">
-<div><span class="eyebrow">06 &nbsp; / &nbsp; ANIMAL BEHAVIOUR</span>
-<h3>Salmon in a current</h3>
-<p>Compare where schools of young salmon spent time with the water motor on and off. The fish already spent more time on one side in still water.</p>
-<p class="evidence">I checked 48 observation intervals across 16 trials. The model identifies the species. The measurements describe whole schools.</p></div>
-<div><a class="study-preview" href="salmon/"><img src="salmon/poster.webp" alt="Atlantic salmon, shown in side view" loading="lazy" style="display:block;width:100%;height:auto"></a>
-<div class="actions"><a href="salmon/">Compare the trials ↗</a></div></div>
-</article>
-<article class="study" id="pig-gait">
-<div><span class="eyebrow">07 &nbsp; / &nbsp; ANIMAL WELFARE</span>
-<h3>Pig gait and lameness</h3>
-<p>Compare a healthy walk with severe lameness. Follow the hind hoof from the side, then look from behind to see how the pig shifts its weight.</p></div>
-<div><p><strong><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> Invite only</strong></p>
-<p class="evidence">The interactive model and motion breakdown require the code sent with your invitation.</p>
-<div class="actions"><a class="button primary" href="review/" aria-label="Open the private pig gait demo with your invitation code">Enter access code ↗</a></div></div>
-</article>
-
 
 <script>
 (function(){
