@@ -7,3 +7,13 @@ site/public/alignment/* -text
 
 docs/valve-review/* -text
 site/public/valve-review/* -text
+docs/keel/** -text
+site/public/keel/** -text
+docs/review/** -text
+site/public/review/** -text
+docs/walking/** -text
+site/public/walking/** -text
+docs/her2/** -text
+site/public/her2/** -text
+docs/salmon/** -text
+site/public/salmon/** -text

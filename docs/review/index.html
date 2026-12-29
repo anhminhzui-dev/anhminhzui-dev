@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'self' data: blob:; frame-src 'self' blob:; worker-src blob:; form-action 'none'; base-uri 'none'">
+<title>Private review · Minh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#102035;font:16px/1.5 system-ui,sans-serif}
+main{width:min(89vw,400px);margin:21vh auto 0}h1{font:38px Georgia;margin:0 0 22px}
+input,button{font:inherit;width:100%;border-radius:5px;padding:12px}
+input{background:white;border:1px solid #839099;margin:6px 0 16px}
+button{background:#122b44;color:white;border:0;cursor:pointer}button:disabled{opacity:.65}p{font-size:14px}
+iframe{border:0;position:fixed;inset:0;width:100%;height:100%}
+</style>
+<main><h1>Private review</h1><form><label>Access code<input type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="128"></label>
+<button>Open demo</button></form><p role="status" aria-live="polite">Enter the code shared with your invitation.</p></main>
+<script>
+const form=document.querySelector('form'),input=form.querySelector('input'),statusLine=document.querySelector('p'),button=form.querySelector('button');
+let data;
+form.onsubmit=async e=>{
+ e.preventDefault();
+ if(button.disabled)return;
+ button.disabled=true;
+ const code=input.value.trim();input.value='';
+ try{
+  statusLine.textContent='Opening the encrypted demo…';
+  if(!data){
+    const r=await fetch('review.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!r.ok)throw Error('unavailable');
+    data=new Uint8Array(await r.arrayBuffer());
+  }
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:data.slice(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(16,28)},key,data.slice(28));
+  const pages=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  const frame=document.createElement('iframe');
+  frame.title='Private interactive review';frame.sandbox='allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox';
+  const bridge='<script>document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const path=a.getAttribute("href")||"";if(!/^(index[.]html|motion[.]html|engineering[.]html|[/])(#.*)?$/.test(path))return;e.preventDefault();e.stopImmediatePropagation();parent.postMessage(path,"*")},true);<\/script>';
+  function openPage(path){
+   const [file,hash]=path.split('#');
+   const i=['index.html','motion.html','engineering.html'].indexOf(file==='/'?'index.html':file);
+   if(i<0)return;
+   const anchor=['walk','tracking','rig','checks'].includes(hash)?hash:'';
+   const jump=anchor?'<script>location.hash="'+anchor+'"<\/script>':'';
+   frame.srcdoc=pages[i].replace(' autofocus>','>').replace(/<head[^>]*>/i,h=>h+bridge+jump);
+  }
+  window.addEventListener('message',e=>{if(e.source===frame.contentWindow&&typeof e.data==='string')openPage(e.data)});
+  window.addEventListener('pagehide',()=>frame.remove(),{once:true});
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  openPage('index.html');document.body.replaceChildren(frame);
+ }catch(err){
+   statusLine.textContent=err.name==='OperationError'?'That code did not open the demo. Please try again.':'Could not load the demo. Refresh in a current browser and try again.';
+   button.disabled=false;input.focus();
+ }
+};
+</script></html>
