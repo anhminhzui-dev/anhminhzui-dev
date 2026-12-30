@@ -115,7 +115,7 @@ export function initConcurrencyExplorer() {
     const position = gl.getAttribLocation(program, 'position');
     gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     for (const name of ['iTime', 'iResolution', 'uColor', 'uAmplitude', 'uDistance', 'uMouse']) uniforms[name] = gl.getUniformLocation(program, name);
-    gl.uniform3f(uniforms.uColor, 0.11, 0.105, 0.098); gl.uniform2f(uniforms.uMouse, 0.5, 0.5);
+    gl.uniform3f(uniforms.uColor, 0.65, 0.77, 1.0); gl.uniform2f(uniforms.uMouse, 0.5, 0.5);
     gl.clearColor(0, 0, 0, 0); resize();
   } catch {
     releaseGPU(); gl = null;

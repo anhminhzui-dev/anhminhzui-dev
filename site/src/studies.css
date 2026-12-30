@@ -1,0 +1,81 @@
+/* Approved compact Gnomon case study; scope stays inside this article. */
+#product.case-card{display:block;padding-top:24px}
+#product .gnomon-case-grid{display:grid;grid-template-columns:var(--columns);gap:26px 5%;align-items:start}
+#product .case-head{margin:0}
+#product .case-head h3{margin:0 0 10px;font-size:var(--subtitle);line-height:1.05}
+#product .gnomon-role{font-size:15px;line-height:1.5;color:var(--accent);font-weight:600;margin:14px 0 20px}
+#product .gnomon-ownership{font-size:23px;line-height:1.2;letter-spacing:-.02em;margin:0 0 18px;color:var(--ink)}
+#product .gnomon-scope{font-size:16px;line-height:1.6;margin:0 0 16px}
+#product .gnomon-context{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+#product .gnomon-copy .actions{margin-top:22px;gap:10px 18px}
+#product .gnomon-copy .actions a{font-size:14px}
+#product .gnomon-cover{margin:0;min-width:0}
+#product .gnomon-product-viewer{display:block;width:100%;height:540px;border:1px solid var(--hairline);background:var(--panel)}
+#product .gnomon-cover figcaption a{display:inline;border:0}
+#product .gnomon-cover img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+#product .gnomon-cover figcaption{font-size:13px;line-height:1.5;margin-top:10px}
+#product .gnomon-more{margin-top:24px;border-top:1px solid var(--hairline)}
+#product .gnomon-more>summary{min-height:48px;font-size:14px;padding:12px 0;cursor:pointer}
+#product .gnomon-more .product-preview{margin-top:16px}
+#product .gallery-frame{height:auto;aspect-ratio:auto;display:block}
+#product .gallery-frame .phototab-img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+#product .gnomon-record{margin-top:20px;font-size:14px;color:var(--muted);line-height:1.6}
+#product .gnomon-record p{margin:12px 0}
+@media(max-width:800px){#product .gnomon-case-grid{grid-template-columns:1fr;gap:26px}#product .gnomon-copy{max-width:640px}#product .case-head h3{font-size:46px}#product .gnomon-ownership{font-size:25px}#product .gnomon-cover{max-width:720px}#product .gnomon-product-viewer{height:calc(62.5vw + 120px);max-height:640px}}
+#vfx .cluely-feature{grid-column:1/-1;min-width:0;margin:0 0 20px;padding:0 0 20px;border-bottom:1px solid var(--hairline)}
+#vfx .cluely-feature .eyebrow{margin:0 0 6px;font-size:11px;letter-spacing:.12em}
+#vfx .cluely-feature h3{font-size:25px;line-height:1.15;margin:0 0 14px}
+#vfx .cluely-preview{aspect-ratio:16/9;width:100%;background:#242321}
+#vfx .cluely-preview iframe{display:block;width:100%;height:100%;border:0}
+#vfx .cluely-feature p:not(.eyebrow){margin:12px 0 6px;font-size:14px;line-height:1.55}
+#vfx .cluely-feature>a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+.study-preview{position:relative;display:block;margin:20px 0 8px;overflow:hidden;background:#0d1320;border-radius:8px}
+.study-preview video{width:100%;height:auto;display:block}
+#hen-live.loaded{position:relative;aspect-ratio:16/10}#hen-live iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#hen-open:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.preview-control{cursor:pointer;border:1px solid var(--hairline);border-radius:6px;background:transparent;color:inherit;min-height:40px;padding:5px 12px;font:inherit;font-size:14px}
+.preview-control:hover{background:var(--panel)}
+#recheck{cursor:pointer;font:600 15px 'Hanken Grotesk',sans-serif}
+#recheck[hidden]{display:none}
+#work{padding:0;margin:0;scroll-margin-top:12px}
+#work .study{border:0;border-top:1px solid var(--hairline);background:transparent;padding:36px 0 44px;display:grid;grid-template-columns:var(--columns);gap:28px 5%;border-radius:0;align-items:start;scroll-margin-top:0}
+.study h3{margin:13px 0 18px;font-size:var(--subtitle);line-height:1.09}
+.study p{font-size:17px;line-height:1.52;max-width:55ch;margin:12px 0;color:var(--body)}
+.study strong{color:var(--ink)}
+.study .study-preview{margin:0;border-radius:var(--radius)}
+.study .actions{gap:8px 18px;margin:12px 0 0}
+.study .actions a{font-size:15px;display:inline-flex;align-items:center;min-height:40px}
+.study .evidence{font-size:14px;color:var(--muted)}
+#liver-check{grid-column:1/-1;border-left:3px solid var(--accent);background:var(--panel);padding:22px 28px;scroll-margin-top:20px}
+#liver-check h4{font-size:20px;line-height:1.25;margin:0;letter-spacing:-.02em}
+#liver-check p{max-width:65ch;font-size:16px;margin:7px 0}
+#liver-check a{font-size:14px}
+#liver-check .readout{display:grid;grid-template-columns:var(--columns);align-items:center;gap:5%}
+#profile-links{min-width:0}
+#profile-links .actions{margin:0 auto 0 0}
+#profile-links summary{cursor:pointer}
+#profile-links a{overflow-wrap:anywhere}
+#systems-sample{border-top:1px solid var(--hairline);margin:0;padding:32px 0}
+#systems-sample h3{font-size:24px;margin:0}
+#systems-sample .threads-stage{height:156px}
+#systems-sample .hero-sub{margin-top:6px}
+@media(max-width:1050px){
+}
+@media(max-width:850px){
+
+ #selector:not([hidden]){margin:0}#selector button{padding:14px 0;display:block;font-size:clamp(16px,4.6vw,23px);text-align:center}
+ #selector .number{display:block;font-size:10px;margin-bottom:5px}#selector small{display:none}
+ .study p{font-size:16px;max-width:none}.study h3{margin:10px 0}
+ #liver-check{padding:16px}#liver-check .readout{display:block}
+}
+@media(max-width:580px){
+}
+
+#valve-review{grid-column:1/-1;display:grid;grid-template-columns:var(--columns);gap:24px 5%;padding:28px 0 0;border-top:1px solid var(--hairline);scroll-margin-top:26px}
+#valve-review h4{font:700 clamp(26px,2.3vw,34px)/1.1 var(--display);letter-spacing:-.035em;margin:12px 0 14px}
+#valve-review video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1822;border-radius:var(--radius)}
+#valve-review .actions{gap:4px 18px}
+#valve-review .actions .primary{padding:10px 16px;border-radius:var(--radius)}
+#valve-review .actions .primary:hover{color:var(--ground);background:var(--hover)}
+#valve-review .evidence{font-size:14px;line-height:1.5}
+@media(max-width:850px){#valve-review{grid-template-columns:minmax(0,1fr);gap:12px}#valve-review .actions{gap:2px 14px}}

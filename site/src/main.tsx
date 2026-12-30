@@ -1,4 +1,9 @@
 import './styles.css';
+import './studies.css';
+import './cover.css';
+import './reel.css';
+import './projection.css';
+import './chapters.css';
 // Native HTML remains readable and navigable when JavaScript is unavailable.
 const galleryControls = document.querySelector<HTMLElement>('.phototab-strip');
 if (galleryControls) galleryControls.hidden = false;

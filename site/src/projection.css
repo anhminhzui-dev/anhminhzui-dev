@@ -1,0 +1,87 @@
+/* Title plates and the cut strip share the film's time index. */
+:root{--edge:clamp(22px,4.4vw,98px);--signal:#ff6841;--type:#fbf8ed}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lettering,.lettering svg{display:block;width:100%;overflow:visible}
+.lettering svg{height:auto}
+#opening .byline h1{width:min(56vw,93svh);margin:0;color:var(--type)}
+#opening .byline p{font-size:clamp(19px,1.6vw,32px);margin-top:.85em;letter-spacing:-.02em}
+#mast{padding:0 var(--edge);height:68px}
+#mast.solid{background:#080b12f5;border:0}
+#mast .home{width:57px;color:var(--type)}
+#mast:not(.solid) .home:not(:focus-visible){opacity:1}
+#mast div a,#opening .guide a,#opening #hint{font:400 11px/1.4 "Martian Mono",monospace;letter-spacing:.025em;text-transform:uppercase}
+#mast div a{position:relative}
+#mast [aria-current]:before{content:"";position:absolute;left:-13px;background:var(--signal);height:6px;width:6px;border-radius:50%}
+#opening #toggle{background:none;border:0}
+#opening #toggle:hover{color:var(--signal)}
+.display-type .lettering{width:min(100%,9em);color:var(--type)}
+#research-title .lettering{width:6em}
+#vfx-title .lettering{width:min(8em,100%)}
+#main{scroll-margin-top:-12px}
+#main:focus-visible #hero-title{box-shadow:none;padding-left:0;color:var(--type)}
+.folio{isolation:isolate;color:var(--type);margin:0;padding:0;min-width:0;background:#080b12}
+.frames{position:relative;isolation:isolate}
+.slate{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.edition,.transport,#selector .number,#ruler output{font:400 11px/1.4 "Martian Mono",monospace;letter-spacing:.035em;text-transform:uppercase}
+.edition{display:flex;align-items:center;gap:14px;color:#d6d6d8}
+.edition svg{width:32px;color:var(--signal)}
+#counter{color:var(--accent);border-left:1px solid #494d54;padding-left:14px}
+#hero-title{margin:clamp(16px,3svh,44px) 0 clamp(14px,2.4svh,36px);color:inherit;font-size:6vw;line-height:.88;letter-spacing:-.055em}
+#hero-title .lettering{width:min(37vw,66svh,940px)}
+#hero-title svg{height:clamp(104px,min(12vw,20svh),245px)}
+#hero-title svg+svg{margin-top:clamp(4px,.48vw,10px)}
+.folio[data-current="1"] #hero-title svg+svg{width:46%}
+.folio[data-current="2"] #hero-title svg+svg{width:62%}
+#caption{margin:0;max-width:32vw;font-size:clamp(16px,1.32vw,24px);line-height:1.3;color:#e6e5e4;letter-spacing:-.015em;text-wrap:balance}
+.film-actions{pointer-events:auto;display:flex;align-items:center;gap:clamp(24px,2.6vw,56px);margin-top:clamp(16px,3.7svh,66px)}
+.film-actions a{display:flex;align-items:center;gap:.68em;min-height:46px;text-decoration:none;letter-spacing:-.02em;font-size:clamp(16px,1.35vw,25px);font-weight:500}
+#try svg{width:1.58em;color:var(--signal);transition:transform .25s}
+#try:hover svg{transform:translate(4px,-4px)}
+#method:before{content:"";width:1.2em;height:1.2em;background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat;transition:transform .25s}
+#method[aria-expanded=true]:before,#method:hover:before{transform:rotate(45deg)}
+.transport{position:absolute;bottom:20px;right:var(--edge);display:flex;align-items:center;background:#080b12ce;color:white}
+.transport button{border:0;background:none;font-size:0;color:inherit;width:50px;height:46px;padding:0;display:grid;place-items:center}
+.transport button:hover{color:var(--accent)}
+.transport .preview-control:before{content:"";height:14px;width:6px;border-inline:2px solid;box-sizing:content-box}
+.transport [data-paused=true]:before{width:0;height:0;border:8px solid transparent;border-left:12px solid currentColor;transform:translateX(5px)}
+#fit svg{width:22px}
+.folio.full .slate, .folio.full #launch:after{display:none}
+
+.folio.full #launch #featured{width:100%;object-fit:contain;object-position:center}
+.desk{padding:0 var(--edge) 38px}
+#selector:not([hidden]),.negatives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#selector button{display:flex;align-items:baseline;gap:14px;padding:21px 0 14px;text-align:left;border-radius:0;border:0;font:500 clamp(16px,1.34vw,26px)/1.25 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;color:var(--muted)}
+#selector small{display:none}
+#selector .number{font-size:10px}
+#selector button[aria-pressed=true],#selector button:hover{color:var(--type)}
+#selector button[aria-pressed=true] .number{color:var(--signal)}
+#ruler{position:relative;--at:0%;height:clamp(54px,7.2svh,115px)}
+.negatives{height:100%;background:#080b12}
+.negatives i{opacity:.42;transition:opacity .25s;background-size:100% 100%;background-repeat:no-repeat;mask:repeating-linear-gradient(90deg,#000 0 calc(100% / 9 - 3px),transparent calc(100% / 9 - 3px) calc(100% / 9))}
+.negatives i:nth-child(1){background-image:url(/frames/beat.webp)}
+.negatives i:nth-child(2){background-image:url(/frames/Preview.webp)}
+.negatives i:nth-child(3){background-image:url(/frames/hen_film.webp)}
+.folio[data-current="0"] .negatives i:nth-child(1),.folio[data-current="1"] .negatives i:nth-child(2),.folio[data-current="2"] .negatives i:nth-child(3){opacity:.96}
+#ruler input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#ruler:focus-within{outline:1px solid var(--type);outline-offset:5px}
+.playhead{pointer-events:none;position:absolute;left:var(--at);top:-5px;bottom:-4px;width:2px;background:var(--signal);box-shadow:0 0 3px #101320}
+.playhead:before{content:"";position:absolute;top:-1px;left:-4px;border:5px solid transparent;border-top:6px solid var(--signal)}
+#ruler output{position:absolute;top:calc(100% + 6px);left:1px;transform:translateX(-50%);color:var(--accent);font-size:10px}
+#work .study,.more-studies{margin-top:26px}
+main .actions :is(a,button).button.primary,#recheck.button.primary,main .actions :is(a,button).button.primary:hover,#valve-review .actions .primary:hover{padding:0;border:0;border-radius:0;color:var(--accent);background:none;text-decoration:none}
+main .actions :is(a,button).button.primary:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.negatives i,#method:before,#try svg{transition:none}}
+
+@media(max-width:740px){
+ .negatives i:nth-child(1){background-image:url(/frames/beat-s.webp)}
+ .negatives i:nth-child(2){background-image:url(/frames/Preview-s.webp)}
+ .negatives i:nth-child(3){background-image:url(/frames/hen_film-s.webp)}
+ .negatives i{mask:repeating-linear-gradient(90deg,#000 0 calc(100% / 3 - 2px),transparent calc(100% / 3 - 2px) calc(100% / 3))}
+}
+@media(min-width:741px){#ruler:after{content:"Drag to scrub";font:400 10px 'Martian Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#acb6c8;position:absolute;right:0;top:-32px;pointer-events:none}}
+.transport .preview-control{position:relative}
+.transport .preview-control:before{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.transport [data-paused=true]:before{transform:translate(-28%,-50%)}
+#mast a.home{min-width:0}
+
+

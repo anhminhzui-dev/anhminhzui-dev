@@ -17,3 +17,6 @@ docs/her2/** -text
 site/public/her2/** -text
 docs/salmon/** -text
 site/public/salmon/** -text
+# Script integrity checks require the same line endings as the release.
+site/public/gnomon/**/react*.min.js text eol=lf
+docs/gnomon/**/react*.min.js text eol=lf

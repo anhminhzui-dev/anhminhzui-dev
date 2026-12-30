@@ -1,30 +1,142 @@
 (() => {
   const one = s => document.querySelector(s)
-  const selector = one('#selector')
-  const screen = one('#featured')
-  const choose = button => {
-    if (button.getAttribute('aria-pressed') === 'true') return
-    const study = document.getElementById(button.dataset.study)
-    const video = study.querySelector('video') || hen
-    const url = study.querySelector('.actions a').href
-    const play = !screen.paused
-    screen.pause()
-    screen.poster = video.poster
-    screen.replaceChildren(...Array.from(video.querySelectorAll('source'), s => s.cloneNode()))
-    screen.load()
-    if (play) screen.play().catch(() => {})
-    const title = button.dataset.label
-    one('#try').href = one('#launch').href = url
-    one('#try').textContent = 'Explore the ' + title + ' in 3D ↗'
-    one('#launch').setAttribute('aria-label', 'Open interactive ' + title)
-    one('#method').href = '#' + study.id
-    one('#caption').textContent = button.dataset.caption
-    for (const item of selector.children) item.setAttribute('aria-pressed', String(item === button))
+  const mast = one('#mast')
+  const anchors = Array.from(mast.querySelectorAll('div a'))
+  const chapters = anchors.map(a=>one(a.hash))
+  function navigation(){
+    mast.classList.toggle('solid',scrollY>60)
+    const current=scrollY+innerHeight>=document.documentElement.scrollHeight-4?chapters.length-1:chapters.findLastIndex(el=>el.getBoundingClientRect().top<innerHeight*.33)
+    anchors.forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
   }
-  // The hen opens inline below. Retain its video sources for the selector.
-  const hen = one('#hen-vid')
-  for (const button of selector.children) button.onclick = () => choose(button)
-  selector.hidden = false
+  navigation()
+  addEventListener('scroll',navigation,{passive:true})
+  const selector=one('#selector'), buttons=Array.from(selector.children)
+  const studies=buttons.map(b=>document.getElementById(b.dataset.study))
+  const screen=one('#featured'), method=one('#method')
+  const title=one('#hero-title'), caption=one('#caption'), motion=matchMedia('(prefers-reduced-motion:reduce)')
+  const videos=studies.map(s=>s.querySelector('video'))
+  let index=0
+  for (const study of studies) {
+    const back=document.createElement('a')
+    back.textContent='↑ Back to project'
+    back.className='return-link'
+    back.href='#main'
+    study.append(back)
+  }
+  const details=open=>{
+    studies.forEach((s,i)=>s.hidden=!open||i!==index)
+    method.setAttribute('aria-expanded',String(open))
+    method.textContent=open?'Close notes':'Breakdown'
+  }
+  const folio=one('.folio'), fit=one('#fit'),meter=one('#ruler input'),ruler=one('#ruler')
+  const playback=one('[aria-controls="featured"]')
+  const aperture=one('.edition svg')
+  const words=[['Mitral','Valve'],['Liver','CT'],['Laying','Hen']]
+  let pending=null
+  const clock=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')
+  function update(){
+    if(pending!==null||!Number.isFinite(screen.duration)||!screen.duration)return
+    const u=screen.currentTime/screen.duration
+    meter.value=String(index*1000+Math.round(999*u))
+    ruler.style.setProperty('--at',(index+u)*100/3+'%')
+    one('#ruler output').textContent=clock(screen.currentTime)
+    meter.setAttribute('aria-valuetext',title.textContent+', '+clock(screen.currentTime)+' of '+clock(screen.duration))
+    if(!motion.matches)aperture.style.transform='rotate('+Math.round(360*u)+'deg)'
+  }
+  function full(value){
+    folio.classList.toggle('full',value)
+    fit.setAttribute('aria-pressed',String(value))
+    fit.setAttribute('aria-label',value?'Return to title view':'Show full frame')
+    update()
+  }
+  fit.onclick=()=>full(!folio.classList.contains('full'))
+  fit.hidden=false
+  function seek(){
+    if(pending===null||!Number.isFinite(screen.duration)||screen.readyState<1)return
+    screen.currentTime=Math.min(pending*screen.duration,Math.max(0,screen.duration-.04))
+    pending=null;update()
+  }
+  screen.addEventListener('loadedmetadata',()=>{seek();update()})
+  screen.addEventListener('timeupdate',update)
+  function select(i,animate=true,seekAt=null){
+    const button=buttons[i],study=studies[i],video=videos[i]
+    const changed=i!==index
+    pending=seekAt
+    if(changed){
+      const play=!screen.paused&&seekAt===null
+      screen.pause()
+      screen.poster=video.poster
+      screen.replaceChildren(...Array.from(video.querySelectorAll('source'),s=>s.cloneNode()))
+      screen.load()
+      if(play)screen.play().catch(()=>{})
+    }
+    index=i
+    folio.dataset.current=String(i)
+    one('#try').href=one('#launch').href=study.querySelector('.actions a').href
+    one('#launch').setAttribute('aria-label','Open interactive '+button.dataset.label)
+    method.href='#'+study.id
+    method.setAttribute('aria-controls',study.id)
+    title.textContent=button.lastElementChild.firstChild.textContent
+    typeset(title,words[i])
+    one('#counter').textContent='0'+(i+1)+' / 03'
+    caption.textContent=button.dataset.caption
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))
+    if(changed&&animate&&!motion.matches){
+      const ease={duration:590,easing:'cubic-bezier(.2,.7,.15,1)'}
+      one('#launch').animate([{clipPath:'inset(0 0 0 90%)'},{clipPath:'inset(0)'}],ease)
+      title.querySelectorAll('path').forEach((p,k)=>{
+        p.style.transformBox='fill-box';p.style.transformOrigin='bottom'
+        p.animate([{scale:'1 0'},{scale:'1 1'}],{...ease,delay:k*25,fill:'backwards'})
+      })
+    }
+    details(false);seek();update()
+  }
+  ruler.hidden=selector.hidden=false
+  const step=d=>select((index+d+buttons.length)%buttons.length)
+  buttons.forEach((b,i)=>b.onclick=()=>select(i))
+  folio.onkeydown=e=>{
+    if(e.key==='Escape'){full(false);return}
+    if(e.target.tagName==='INPUT'||!['ArrowLeft','ArrowRight'].includes(e.key))return
+    e.preventDefault();step(e.key==='ArrowLeft'?-1:1)
+    if(selector.contains(e.target))buttons[index].focus({preventScroll:true})
+  }
+  let position
+  const strip=one('.frames')
+  strip.addEventListener('touchstart',e=>{position=e.touches.length===1?e.touches[0]:null},{passive:true})
+  strip.addEventListener('touchend',e=>{
+    if(!position)return
+    const dx=e.changedTouches[0].clientX-position.clientX,dy=e.changedTouches[0].clientY-position.clientY
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){e.preventDefault();step(dx<0?1:-1)}
+    position=null
+  },{passive:false})
+  meter.oninput=()=>{
+    if(!screen.paused)playback.click()
+    const v=Number(meter.value)/1000,i=Math.min(2,Math.floor(v))
+    if(i!==index)select(i,false,v-i)
+    else {pending=v-i;seek()}
+    ruler.style.setProperty('--at',v*100/3+'%')
+  }
+  select(0,false)
+
+  function route(){
+    const target=document.getElementById(location.hash.slice(1))
+    if(!target)return
+    const i=studies.findIndex(s=>s.contains(target))
+    if(i>=0){select(i,false);details(true)}
+    if(target.id==='work')details(true)
+    if(target.id==='main')details(false)
+    if(i>=0||target.id==='work'||target.id==='main')target.scrollIntoView({behavior:'instant'})
+  }
+  method.onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+    e.preventDefault()
+    const open=studies[index].hidden
+    details(open)
+    if(open){const heading=studies[index].querySelector('h3');heading.tabIndex=-1;heading.focus({preventScroll:true});studies[index].scrollIntoView({behavior:motion.matches?'instant':'smooth'})}
+  }
+  route()
+  addEventListener('hashchange',route)
+
   const run = one('#recheck')
   run.hidden = false
   run.addEventListener('click', async () => {
