@@ -1,0 +1,55 @@
+#opening,#qualifications{font-family:"Hanken Grotesk",sans-serif;box-sizing:border-box;margin:0;max-width:none;padding:0;border:0;isolation:isolate;color:#f6f7ff;background:#070d1b}
+#opening{height:100vh;height:100svh;position:relative;overflow:clip;--inset:clamp(21px,4.3vw,94px);--top:max(20px,4svh);font-size:clamp(14px,1.16vw,21px);font-weight:500}
+#opening .film,#opening canvas,#opening .film:after{position:absolute;inset:0;width:100%;height:100%}
+#opening .film{background:#070d1b url(poster.webp) center/cover;transform:translateY(calc(var(--scroll,0)*26%));transform-origin:50% 100%}
+#opening .film:after{pointer-events:none;content:"";background:linear-gradient(#020710cf,transparent 24%,transparent 48%,#040919ed 100%),radial-gradient(ellipse at left bottom,#030919d1,transparent 63%)}
+#opening canvas{touch-action:pan-y pinch-zoom;cursor:grab;outline-offset:-5px}
+#opening canvas:active{cursor:grabbing}
+#opening a,#qualifications a{text-decoration:none;color:inherit}
+#opening a:hover,#qualifications a:hover{text-decoration:underline;text-underline-offset:5px}
+#opening a:focus-visible,#opening button:focus-visible,#qualifications a:focus-visible{outline:2px solid #9fc6ff;outline-offset:5px}
+#opening nav,#opening .guide{position:absolute;display:flex;align-items:center;left:var(--inset);right:var(--inset);z-index:1;color:inherit;letter-spacing:-.01em;text-shadow:0 1px 6px #000}
+#opening nav{top:var(--top);justify-content:flex-end;gap:clamp(21px,2.6vw,62px)}
+#opening nav a,#opening .guide a{display:flex;min-height:44px;align-items:center}
+#opening .byline{position:absolute;left:var(--inset);bottom:calc(10svh + 63px);pointer-events:none;transform:translateY(calc(-17% * var(--scroll,0)));text-shadow:0 2px 26px #04091955}
+#opening .byline div{font:700 min(16.7vw,27svh)/.91 "Cabinet Grotesk",sans-serif;letter-spacing:-.075em;margin-left:-.042em}
+#opening .byline p{font-size:clamp(21px,2.05vw,45px);color:inherit;letter-spacing:-.035em;margin:.45em 0 0;line-height:1.2}
+#opening .byline i{font:italic 1.04em Georgia,serif}
+#opening .guide{bottom:var(--top);justify-content:space-between}
+#opening .guide>div{display:flex;align-items:center;gap:18px}
+#opening .guide a span{font-size:1.55em;margin-left:.6em;font-weight:400}
+#opening #hint{transition:opacity .3s;font-size:.92em}
+#opening #toggle{width:46px;height:46px;padding:0;background:#080c1555;border:1px solid #ffffff90;color:white;cursor:pointer;border-radius:50%}
+#opening #toggle:before{display:block;content:"";height:14px;width:5px;border-left:2px solid;border-right:2px solid;margin:auto;box-sizing:content-box}
+#opening #toggle[aria-label=Play]:before{height:0;width:0;border:8px solid transparent;border-left:12px solid white;transform:translateX(5px)}
+#qualifications{scroll-margin-top:0;background:#101a31;color:#f0f3ff;text-align:left}
+#qualifications .q-inner{max-width:1248px;margin:auto;padding:clamp(52px,8vw,120px) 32px clamp(42px,6vw,80px)}
+#qualifications .where,#qualifications .q-links{display:flex;justify-content:space-between;align-items:baseline;gap:15px;flex-wrap:wrap}
+#qualifications .where{margin:0 0 clamp(33px,5vw,72px);font-size:15px;color:#c1cee6;max-width:none}
+#qualifications .q-layout{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+#qualifications h2{font:700 clamp(48px,5.6vw,84px)/.99 "Cabinet Grotesk",sans-serif;color:inherit;margin:0;letter-spacing:-.055em}
+#qualifications h2 span{color:#eea471}
+#qualifications .q-layout p{font-size:clamp(18px,1.45vw,23px);line-height:1.45;letter-spacing:-.02em;color:#d3dced;margin:25px 0;max-width:43ch}
+#qualifications .documents{display:flex;gap:12px 24px;flex-wrap:wrap;color:#e9b48f;font-weight:600}
+#qualifications .roles>a{display:grid;grid-template-columns:33% auto;gap:8px;padding:17px 0;border-top:1px solid #b5c9f03d;align-items:baseline;font-size:17px;line-height:1.4}
+#qualifications .roles span,#qualifications .cert{color:#c4d1e6}
+#qualifications .cert{border-top:1px solid #b5c9f03d;padding-top:22px;font-size:15px}
+#qualifications .cert a{color:white}
+#qualifications .q-links{margin-top:clamp(36px,5vw,80px);font-size:16px;justify-content:start;gap:14px 32px}
+#qualifications .q-links a:first-child{margin-right:auto;font-weight:600}
+@media(max-width:840px){
+ #qualifications .q-layout{grid-template-columns:1fr;gap:38px}
+ #qualifications .q-inner{padding-inline:6vw}
+ #opening .byline div{font-size:min(24vw,24vh)}
+ #opening .byline p{font-size:clamp(18px,4.9vw,28px)}
+ #opening nav{justify-content:space-between}
+ #opening #hint{font-size:12px}
+ #opening .guide>div{gap:10px}
+ #qualifications .roles>a{font-size:15px}
+ #qualifications .where{gap:2px 20px}
+ #qualifications .q-links{font-size:15px;gap:12px 20px}
+}
+@media(max-height:500px){#opening .byline{bottom:26%}#opening .byline div{font-size:20svh}}
+@media(prefers-reduced-motion:reduce){#opening .film,#opening .byline{transform:none}html{scroll-behavior:auto!important}}
+@media print{#opening{display:none}#qualifications{display:none}}
+#opening [hidden]{display:none!important}#opening #boundary[hidden]{display:block!important;visibility:hidden}#opening #watch{white-space:nowrap}
